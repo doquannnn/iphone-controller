@@ -1,0 +1,16 @@
+# Tạo lại bằng scripts/setup.sh
+WebDriverAgent/
+mcp/
+build/
+
+# go-ios (45 MB, tải lại từ GitHub release v1.3.2 nếu cần)
+tools/go-ios/
+
+# Bí mật / dữ liệu máy — KHÔNG commit
+selfIdentity.plist
+logs/
+.claude/
+*.mobileprovision
+*.p12
+
+.DS_Store
