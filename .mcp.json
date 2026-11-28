@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "mobile-mcp": {
+      "command": "node",
+      "args": [
+        "/Users/doquan/Desktop/Personal/Application/IPhone-controller/mcp/node_modules/@mobilenext/mobile-mcp/lib/index.js"
+      ],
+      "env": {
+        "MOBILEMCP_LEGACY_ROBOT": "1",
+        "MOBILEMCP_DISABLE_TELEMETRY": "1",
+        "GO_IOS_PATH": "/Users/doquan/Desktop/Personal/Application/IPhone-controller/tools/ios-devicectl.mjs"
+      }
+    }
+  }
+}
