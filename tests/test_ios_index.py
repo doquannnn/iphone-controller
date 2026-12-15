@@ -84,6 +84,13 @@ class KnownAnswers(unittest.TestCase):
         self.assertEqual(before, after)
 
 
+class DeviceConfig(unittest.TestCase):
+    def test_reads_config_file(self):
+        env = (ROOT / "config" / "device.env").read_text()
+        self.assertIn(f"UDID={ix.device_config('UDID', 'NO_SUCH_ENV_VAR')}", env)
+        self.assertIn(f"IOS_MODEL={ix.device_config('IOS_MODEL')}", env)
+
+
 class QueryParsing(unittest.TestCase):
     def test_vi_alias(self):
         a, _ = ix.build_match("lỗ hổng Accessibility")

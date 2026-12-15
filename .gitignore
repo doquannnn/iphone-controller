@@ -9,7 +9,12 @@ tools/go-ios/
 # Bí mật / dữ liệu máy — KHÔNG commit
 selfIdentity.plist
 logs/
-.claude/
+# Claude Code: commit settings.json, skills/; giữ cục bộ phần còn lại
+.claude/*
+!.claude/settings.json
+!.claude/skills/
+!.claude/hooks/
+CLAUDE.local.md
 *.mobileprovision
 *.p12
 

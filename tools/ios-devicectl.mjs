@@ -6,28 +6,12 @@
 //   version | list | info --udid X | --udid X info
 //   --udid X launch <bundle> [args...] | kill <bundle> | apps --all --list
 //   --udid X install --path <app> | uninstall --bundleid <id> (hoặc uninstall <id>)
-import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { devicectl as run } from "./lib/devicectl.mjs";
 
-function devicectl(args, { json = true } = {}) {
-  const dir = mkdtempSync(join(tmpdir(), "iosdc-"));
-  const out = join(dir, "out.json");
-  try {
-    execFileSync("xcrun", ["devicectl", ...args, ...(json ? ["--json-output", out] : [])], {
-      stdio: ["ignore", "ignore", "pipe"],
-      timeout: 120000,
-    });
-    return json ? JSON.parse(readFileSync(out, "utf8")).result : null;
-  } catch (e) {
-    let msg = e.stderr?.toString().trim() || e.message;
-    try { msg = JSON.parse(readFileSync(out, "utf8")).error?.userInfo?.NSLocalizedDescription?.string || msg; } catch {}
-    process.stderr.write(msg + "\n");
-    process.exit(1);
-  } finally {
-    rmSync(dir, { recursive: true, force: true });
-  }
+// Lỗi devicectl: in ra stderr và thoát 1 (mobile-mcp đọc mã thoát).
+function devicectl(args, opts) {
+  try { return run(args, opts); }
+  catch (e) { process.stderr.write(e.message + "\n"); process.exit(1); }
 }
 
 const print = (o) => process.stdout.write((typeof o === "string" ? o : JSON.stringify(o)) + "\n");

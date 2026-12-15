@@ -1,0 +1,46 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -I tools/ios_index.py search *)",
+      "Bash(python3 -I tools/ios_index.py show *)",
+      "Bash(python3 -I tools/ios_index.py status)",
+      "Bash(python3 -I tests/test_ios_index.py)",
+      "Bash(./scripts/wda-status.sh)",
+      "Bash(./scripts/resign-wda.sh --check)",
+      "Bash(curl -s http://localhost:8100/status)",
+      "mcp__mobile-mcp__mobile_list_available_devices",
+      "mcp__mobile-mcp__mobile_list_elements_on_screen",
+      "mcp__mobile-mcp__mobile_get_screen_size",
+      "mcp__mobile-mcp__mobile_get_orientation",
+      "mcp__mobile-mcp__mobile_get_foreground_app",
+      "mcp__mobile-mcp__mobile_list_apps"
+    ],
+    "ask": [
+      "Bash(./scripts/resign-wda.sh)",
+      "Bash(./scripts/resign-wda.sh --force)",
+      "Bash(./scripts/resign-wda.sh --force *)",
+      "mcp__mobile-mcp__mobile_install_app",
+      "mcp__mobile-mcp__mobile_uninstall_app",
+      "mcp__mobile-mcp__mobile_clear_app_data"
+    ],
+    "deny": [
+      "Read(./selfIdentity.plist)",
+      "Read(./**/*.p12)",
+      "Read(./**/*.mobileprovision)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|CronCreate|ScheduleWakeup|RemoteTrigger|mcp__scheduled-tasks__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/guard.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

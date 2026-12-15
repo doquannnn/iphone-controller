@@ -4,30 +4,23 @@
 //   127.0.0.1:60105 -> chỉ mở cổng: mobile-mcp kiểm tra cổng này để biết "tunnel đang chạy";
 //                      tunnel thật là tunnel CoreDevice do macOS tự dựng.
 import net from "node:net";
-import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { DEFAULT_UDID, devicectl } from "./lib/devicectl.mjs";
 
-const UDID = process.env.UDID || "00008150-0019256E1AE1401C";
+const UDID = DEFAULT_UDID;
 const WDA_PORT = 8100;
 let cachedIp = null;
 let lastLogged;
 
 function tunnelIp() {
-  const dir = mkdtempSync(join(tmpdir(), "bridge-"));
   try {
-    execFileSync("xcrun", ["devicectl", "device", "info", "details", "--device", UDID,
-      "--json-output", join(dir, "o.json")], { stdio: "ignore", timeout: 60000 });
-    const cp = JSON.parse(readFileSync(join(dir, "o.json"), "utf8")).result.connectionProperties;
+    const cp = devicectl(["device", "info", "details", "--device", UDID], { timeout: 60000 }).connectionProperties;
     return { ip: cp.tunnelIPAddress, transport: cp.transportType };
   } catch { return { ip: null }; }
-  finally { rmSync(dir, { recursive: true, force: true }); }
 }
 
 function refresh() {
   const { ip, transport } = tunnelIp();
-const state = ip ? `${transport}/${ip}` : "none";
+  const state = ip ? `${transport}/${ip}` : "none";
   if (state !== lastLogged) {
     console.log(ip ? `[bridge] iPhone qua ${transport === "wired" ? "cáp" : "Wi-Fi"}, tunnel ${ip}`
                    : "[bridge] chưa thấy iPhone (khoá máy? khác Wi-Fi?)");

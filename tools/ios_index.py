@@ -48,8 +48,22 @@ DB = KDIR / "index.sqlite"              # chỉ mục FTS5 (gitignore)
 MANIFEST = KDIR / "manifest.json"       # commit: phiên bản, số lượng, thời điểm
 CHANGELOG = KDIR / "CHANGELOG.md"       # commit: lịch sử cập nhật
 ALIASES = ROOT / "knowledge" / "vi_aliases.json"
-DEVICE_UDID = os.environ.get("IOS_UDID", "00008150-0019256E1AE1401C")
-DEVICE_MODEL = os.environ.get("IOS_MODEL", "iPhone18,3")
+
+
+def device_config(key: str, *env_names: str) -> str:
+    """Giá trị từ biến môi trường (env_names, rồi key), nếu không có thì từ config/device.env."""
+    for name in (*env_names, key):
+        if os.environ.get(name):
+            return os.environ[name]
+    for line in (ROOT / "config" / "device.env").read_text().splitlines():
+        k, sep, v = line.partition("=")
+        if sep and k.strip() == key:
+            return v.strip()
+    return ""
+
+
+DEVICE_UDID = device_config("UDID", "IOS_UDID")
+DEVICE_MODEL = device_config("IOS_MODEL")
 
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 "
       "(KHTML, like Gecko) Version/19.0 Safari/605.1.15")

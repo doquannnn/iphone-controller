@@ -15,7 +15,8 @@ Claude Code ──stdio──> mobile-mcp (mcp/) ──HTTP localhost:8100──
 ## Repo này chứa gì / dựng lại trên máy mới
 
 Repo chỉ chứa script, cấu hình và patch. Các thư mục lớn hoặc nhạy cảm nằm trong `.gitignore`:
-`WebDriverAgent/`, `mcp/`, `build/`, `tools/go-ios/`, `logs/`, `selfIdentity.plist` (khoá ghép đôi), `.claude/`.
+`WebDriverAgent/`, `mcp/`, `build/`, `tools/go-ios/`, `logs/`, `selfIdentity.plist` (khoá ghép đôi), `.claude/settings.local.json`.
+Cấu hình Claude Code dùng chung thì có commit: `CLAUDE.md`, `.claude/settings.json` (quyền, hook), `.claude/skills/`, `.claude/hooks/`.
 
 ```bash
 ./scripts/setup.sh                 # clone WDA v16.15.3 + áp patches/wda-v16.15.3-signing.patch, cài mobile-mcp vào ./mcp
@@ -23,6 +24,7 @@ Repo chỉ chứa script, cấu hình và patch. Các thư mục lớn hoặc nh
 ./scripts/start-all.sh
 ```
 `.mcp.json` dùng đường dẫn tuyệt đối `/Users/doquan/Desktop/Personal/Application/IPhone-controller/...` — clone sang chỗ khác thì sửa lại.
+UDID và model iPhone nằm ở `config/device.env`; dùng iPhone khác thì sửa file đó (hoặc đặt biến môi trường `UDID`).
 
 ## Máy & thiết bị (đã kiểm tra thực tế)
 
@@ -50,7 +52,9 @@ Lưu ý: số build iOS/macOS có dạng `5xxx` + chữ thường, thường là
 | Cấu hình MCP phạm vi project | `.mcp.json` | — |
 | Danh tính ghép đôi go-ios tạo khi chạy tunnel go-ios (chứa khoá riêng, đừng chia sẻ) | `selfIdentity.plist` | — |
 | Log | `logs/` | — |
-| Script | `scripts/start-all.sh` (dùng hằng ngày), `scripts/resign-wda.sh` (ký lại), `scripts/start-all-goios-usb.sh` (bản cũ, chỉ cáp), `scripts/start-wda.sh`, `scripts/wda-status.sh` | — |
+| Script | `scripts/start-all.sh` (dùng hằng ngày), `scripts/resign-wda.sh` (ký lại), `scripts/start-all-goios-usb.sh` (bản cũ, chỉ cáp), `scripts/start-wda.sh`, `scripts/wda-status.sh`; hàm chung `scripts/lib/common.sh` | — |
+| Cấu hình thiết bị (UDID, model) dùng chung cho scripts, tools, chỉ mục | `config/device.env` | — |
+| Skills và hook cho Claude Code (tra chỉ mục, cập nhật chỉ mục, điều khiển iPhone; chặn đặt lịch ký lại) | `.claude/skills/`, `.claude/hooks/guard.py`, `.claude/settings.json` | — |
 | App trên iPhone | `com.doquan.WebDriverAgentRunner.xctrunner` (WebDriverAgentRunner-Runner) | — |
 
 `.mcp.json` chạy mobile-mcp bằng `node` với:
@@ -141,7 +145,7 @@ Sau khi cập nhật iOS, nhắn Claude "update chỉ mục" (hoặc chạy `pyt
 2. iPhone: giữ icon **WebDriverAgentRunner-Runner** → Xoá app.
 3. Mac, trong thư mục này:
    ```bash
-   rm -rf WebDriverAgent build mcp tools logs scripts .mcp.json selfIdentity.plist
+   rm -rf WebDriverAgent build mcp tools logs scripts config .mcp.json selfIdentity.plist
    ```
 4. (Tuỳ chọn) Claude Code có thể đã ghi lựa chọn "tin dùng mobile-mcp" vào cấu hình cục bộ của project (`.claude/settings.local.json`); xoá dòng `mobile-mcp` ở đó nếu muốn.
 5. Không xoá chứng chỉ Apple Development trong Xcode — nó còn dùng cho app Bấm Giờ.

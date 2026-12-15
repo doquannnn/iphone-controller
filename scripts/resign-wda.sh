@@ -10,10 +10,9 @@
 # Nếu WDA đang chạy (start-all.sh), dừng nó trước rồi chạy lại sau khi ký xong.
 set -e
 cd "${0:A:h}/.."
-UDID="${UDID:-00008150-0019256E1AE1401C}"
+source scripts/lib/common.sh
 DAYS="${DAYS:-2}"
-APP=build/Build/Products/Debug-iphoneos/WebDriverAgentRunner-Runner.app
-mkdir -p logs
+APP=$WDA_APP
 
 expiry_epoch() {
   [ -f "$APP/embedded.mobileprovision" ] || { echo 0; return; }
@@ -41,17 +40,15 @@ if [ "$1" != "--force" ]; then
 fi
 
 echo "Kiểm tra iPhone..."
-xcrun devicectl device info details --device "$UDID" >/dev/null 2>&1 \
+device_visible \
   || { echo "❌ Không thấy iPhone. Mở khoá máy, cùng Wi-Fi với Mac (hoặc cắm cáp)."; exit 1; }
 
 # CHỈ ký khi iPhone đang bật và đã mở khoá. Ký lúc máy khoá có thể làm Apple ID bị đăng xuất khỏi Xcode,
 # nên khoá máy => dừng, không thử lại, không chờ.
-LJ=$(mktemp -t lockstate)
-xcrun devicectl device info lockState --device "$UDID" --json-output "$LJ" >/dev/null 2>&1 || true
-LOCKED=$(/usr/bin/python3 -c "import json,sys
-try: r=json.load(open(sys.argv[1]))['result']; print('yes' if r.get('passcodeRequired', True) else 'no')
-except Exception: print('unknown')" "$LJ")
-rm -f "$LJ"
+case "$(devicectl_field lockState passcodeRequired)" in
+  false) LOCKED=no ;;
+  *)     LOCKED=yes ;;   # true, hoặc không đọc được → coi như khoá
+esac
 if [ "$LOCKED" != "no" ]; then
   echo "⛔ iPhone đang khoá (hoặc không đọc được trạng thái khoá) — KHÔNG ký. Mở khoá iPhone rồi chạy lại."
   exit 2
@@ -59,7 +56,7 @@ fi
 echo "iPhone đang mở khoá — tiếp tục."
 
 echo "Build + ký lại (log: logs/wda-resign.log)..."
-if ! xcodebuild -project WebDriverAgent/WebDriverAgent.xcodeproj -scheme WebDriverAgentRunner \
+if ! xcodebuild -project "$WDA_PROJECT" -scheme WebDriverAgentRunner \
      -destination "id=$UDID" -derivedDataPath ./build -allowProvisioningUpdates \
      build-for-testing > logs/wda-resign.log 2>&1; then
   grep -E 'error:' logs/wda-resign.log | sort -u | head -5
