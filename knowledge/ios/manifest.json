@@ -1,0 +1,22 @@
+{
+  "ios_version": "27.3",
+  "ios_build": "24C69",
+  "version_source": "iPhone (devicectl)",
+  "device_model": "iPhone18,3",
+  "apple_latest": {
+    "version": "27.3",
+    "build": "24C6069",
+    "posted": "2026-12-14"
+  },
+  "updated_at": "2026-12-15T11:25:03+07:00",
+  "docs": 996,
+  "chunks": 2989,
+  "per_source": {
+    "guide": 985,
+    "local": 3,
+    "release-notes": 3,
+    "security": 4,
+    "updates": 1
+  },
+  "failures": []
+}

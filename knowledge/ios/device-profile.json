@@ -1,0 +1,36 @@
+{
+  "name": "Do Quan",
+  "osVersion": "27.3",
+  "osBuild": "24C69",
+  "productType": "iPhone18,3",
+  "marketingName": "iPhone 17",
+  "deviceType": "iPhone",
+  "cpuType": "arm64e",
+  "udid": "00008150-0019256E1AE1401C",
+  "developerMode": "enabled",
+  "bootedFromSnapshot": true,
+  "ddiServicesAvailable": false,
+  "supportedCPUTypes": [
+    "arm64e",
+    "arm64"
+  ],
+  "capabilities": [
+    "Acquire Usage Assertion",
+    "Create Service Connection",
+    "Create Service Socket",
+    "Disconnect from Device",
+    "Enable Developer Disk Image Services",
+    "Fetch dyld Shared Cache Files",
+    "Get Lock State",
+    "Install Application",
+    "Modify Credentials for Default Users for a Device",
+    "Modify Tags",
+    "Post Darwin Notification",
+    "Provisioning Profile Management",
+    "Service Hub Profile",
+    "Service XPC Peer Connection",
+    "Unpair Device",
+    "View Device Screen"
+  ],
+  "captured_at": "2026-12-15T11:25:02+07:00"
+}
