@@ -129,6 +129,12 @@ Chạy qua **Wi-Fi hoặc cáp** đều được.
 
 Giới hạn tài khoản miễn phí: tối đa **3 app tự ký** trên máy (hiện dùng 2: Bấm Giờ 1.0 + WDA — đã gỡ Bấm giờ 2.0 ngày 28/11/2026), tối đa 10 App ID mới / 7 ngày.
 
+## Chỉ mục tri thức iOS (RAG cục bộ)
+
+`tools/ios_index.py` dựng chỉ mục tìm kiếm (SQLite FTS5) về iOS của máy: release notes, nội dung bảo mật, tính năng mới từng bản,
+iPhone User Guide, hồ sơ iPhone + bundle ID. Claude tra chỉ mục này trước khi trả lời câu hỏi về iOS (xem `CLAUDE.md`).
+Sau khi cập nhật iOS, nhắn Claude "update chỉ mục" (hoặc chạy `python3 -I tools/ios_index.py update`). Chi tiết: `knowledge/README.md`.
+
 ## Gỡ toàn bộ
 
 1. Dừng `start-all.sh` (Ctrl+C).

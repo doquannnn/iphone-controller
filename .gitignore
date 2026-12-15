@@ -14,3 +14,9 @@ logs/
 *.p12
 
 .DS_Store
+
+# Chỉ mục iOS: cache thô (nội dung Apple) và DB tạo lại được bằng tools/ios_index.py
+knowledge/ios/raw/
+knowledge/ios/index.sqlite
+knowledge/ios/index.tmp
+__pycache__/
