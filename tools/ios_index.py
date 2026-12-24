@@ -45,6 +45,8 @@ ROOT = Path(__file__).resolve().parent.parent
 KDIR = ROOT / "knowledge" / "ios"
 RAW = KDIR / "raw"                      # cache thô (gitignore)
 DB = KDIR / "index.sqlite"              # chỉ mục FTS5 (gitignore)
+PROFILE = KDIR / "device-profile.json"  # commit: hồ sơ iPhone, KHÔNG có danh sách app
+APPS = KDIR / "device-apps.json"        # riêng tư (gitignore): app cài trên iPhone + bundle ID
 MANIFEST = KDIR / "manifest.json"       # commit: phiên bản, số lượng, thời điểm
 CHANGELOG = KDIR / "CHANGELOG.md"       # commit: lịch sử cập nhật
 ALIASES = ROOT / "knowledge" / "vi_aliases.json"
@@ -596,6 +598,32 @@ def device_info():
     return info
 
 
+def save_profile(device: dict, profile: Path = PROFILE, apps_file: Path = APPS) -> dict:
+    """Ghi hồ sơ iPhone (commit được) và danh sách app (riêng tư) ra hai file; trả về hồ sơ đầy đủ.
+
+    iPhone khoá nên không đọc được app: giữ danh sách của lần trước.
+    """
+    device = dict(device)
+    if device.get("apps"):
+        device["apps_captured_at"] = device["captured_at"]
+        apps_file.write_text(json.dumps({k: device[k] for k in ("apps_captured_at", "apps")},
+                                        ensure_ascii=False, indent=2) + "\n")
+    elif apps_file.exists():
+        device.update(json.loads(apps_file.read_text()))
+    public = {k: v for k, v in device.items() if k not in ("apps", "apps_captured_at")}
+    profile.write_text(json.dumps(public, ensure_ascii=False, indent=2) + "\n")
+    return device
+
+
+def load_profile(profile: Path = PROFILE, apps_file: Path = APPS) -> dict | None:
+    if not profile.exists():
+        return None
+    device = json.loads(profile.read_text())
+    if apps_file.exists():
+        device.update(json.loads(apps_file.read_text()))
+    return device
+
+
 def build_local_docs(device: dict | None, stats: dict):
     # 1) README repo: mỗi mục "## ..." là một section
     readme = (ROOT / "README.md").read_text()
@@ -613,19 +641,9 @@ def build_local_docs(device: dict | None, stats: dict):
                       secs, breadcrumb="Repo"))
 
     # 2) Hồ sơ iPhone (giữ bản cũ nếu máy không kết nối)
-    prof_path = KDIR / "device-profile.json"
     if device:
-        device["captured_at"] = now_iso()
-        if not device.get("apps") and prof_path.exists():   # máy khoá: giữ danh sách app lần trước
-            prev = json.loads(prof_path.read_text())
-            if prev.get("apps"):
-                device["apps"] = prev["apps"]
-                device["apps_captured_at"] = prev.get("apps_captured_at", prev.get("captured_at"))
-        elif device.get("apps"):
-            device["apps_captured_at"] = device["captured_at"]
-        prof_path.write_text(json.dumps(device, ensure_ascii=False, indent=2) + "\n")
-    elif prof_path.exists():
-        device = json.loads(prof_path.read_text())
+        device = save_profile({**device, "captured_at": now_iso()})
+    elif device := load_profile():
         log(f"  iPhone không kết nối — dùng hồ sơ đã lưu ({device.get('captured_at')})")
     if device:
         s = [{"heading": "Device", "level": 2, "text": "\n".join(

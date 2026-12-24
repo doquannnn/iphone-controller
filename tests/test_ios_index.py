@@ -3,9 +3,11 @@
 
 Chạy:  python3 -I tests/test_ios_index.py        (cần đã chạy tools/ios_index.py update)
 """
+import json
 import sqlite3
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -84,6 +86,29 @@ class KnownAnswers(unittest.TestCase):
         subprocess.run([sys.executable, "-I", str(ROOT / "tools/ios_index.py"), "build"], check=True, capture_output=True)
         after = sqlite3.connect(ix.DB).execute("SELECT count(*) FROM chunks").fetchone()[0]
         self.assertEqual(before, after)
+
+
+class PrivateAppList(unittest.TestCase):
+    """Repo công khai: danh sách app chỉ nằm ở device-apps.json (gitignore)."""
+
+    def test_split_and_keep_when_locked(self):
+        with tempfile.TemporaryDirectory() as d:
+            prof, apps = Path(d, "p.json"), Path(d, "a.json")
+            full = ix.save_profile({"osVersion": "1", "captured_at": "t1", "apps": [{"name": "X"}]}, prof, apps)
+            self.assertEqual(full["apps"], [{"name": "X"}])
+            self.assertEqual(json.loads(prof.read_text()), {"osVersion": "1", "captured_at": "t1"})
+            # iPhone khoá: không đọc được app → giữ danh sách và thời điểm cũ
+            locked = ix.save_profile({"osVersion": "2", "captured_at": "t2"}, prof, apps)
+            self.assertEqual((locked["apps"], locked["apps_captured_at"]), ([{"name": "X"}], "t1"))
+            self.assertNotIn("apps", json.loads(prof.read_text()))
+            self.assertEqual(ix.load_profile(prof, apps), locked)
+
+    def test_committed_profile_has_no_apps(self):
+        self.assertNotIn("apps", json.loads(ix.PROFILE.read_text()))
+
+    def test_app_list_is_gitignored(self):
+        r = subprocess.run(["git", "check-ignore", "-q", str(ix.APPS)], cwd=ROOT)
+        self.assertEqual(r.returncode, 0)
 
 
 class DeviceConfig(unittest.TestCase):
