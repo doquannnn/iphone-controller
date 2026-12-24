@@ -24,4 +24,6 @@ CLAUDE.local.md
 knowledge/ios/raw/
 knowledge/ios/index.sqlite
 knowledge/ios/index.tmp
+# Danh sách app trên iPhone: riêng tư, repo công khai
+knowledge/ios/device-apps.json
 __pycache__/

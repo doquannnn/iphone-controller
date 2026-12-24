@@ -22,7 +22,8 @@ Công cụ: [`tools/ios_index.py`](../tools/ios_index.py). Chỉ dùng thư vi�
 | `knowledge/ios/index.sqlite` | Không | Bảng `docs` + FTS5 `chunks`. Lệnh `build` tạo lại được từ cache |
 | `knowledge/ios/manifest.json` | Có | Phiên bản đang chỉ mục, số lượng, bản mới nhất của Apple, lỗi |
 | `knowledge/ios/CHANGELOG.md` | Có | Mỗi lần update: tài liệu mới, đã đổi, đã gỡ |
-| `knowledge/ios/device-profile.json` | Có | Lần đọc iPhone gần nhất qua devicectl |
+| `knowledge/ios/device-profile.json` | Có | Lần đọc iPhone gần nhất qua devicectl, không có danh sách app |
+| `knowledge/ios/device-apps.json` | Không (gitignore) | App cài trên iPhone và bundle ID. Riêng tư, vì repo công khai |
 | `knowledge/vi_aliases.json` | Có | Cụm tiếng Việt → từ khoá tiếng Anh (`A\|B` nghĩa là A hoặc B) |
 
 ## Lệnh

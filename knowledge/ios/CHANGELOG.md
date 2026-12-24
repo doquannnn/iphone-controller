@@ -15,3 +15,7 @@
 - User Guide: mới 0, đổi 0, giữ nguyên 985, dùng cache 0, gỡ 0
   - [new] security: About the security content of iOS 27.3.1 and iPadOS 27.3.1
   - [changed] updates: About iOS 27 Updates
+
+## 2026-12-24T07:20 — iOS 27.3.1
+- 997 tài liệu, 3001 đoạn: {'guide': 985, 'local': 3, 'release-notes': 3, 'security': 5, 'updates': 1}
+- User Guide: bỏ qua (--skip-guide)

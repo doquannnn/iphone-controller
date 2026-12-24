@@ -17,4 +17,4 @@ Phiên bản ép từ người dùng (nếu có): $ARGUMENTS
    - iPhone đang khoá: danh sách app (bundle ID) không đọc được, lệnh giữ danh sách cũ. Mở khoá rồi chạy `update --skip-guide` (khoảng 1 phút).
 3. **Kiểm thử:** `python3 -I tests/test_ios_index.py`. Ca gắn với bản cũ không còn đúng thì sửa cho bản mới, và thêm ca cho bản mới (vd release notes 27.4) vào `CASES`.
 4. **Tóm tắt** từ `knowledge/ios/CHANGELOG.md`: phiên bản cũ và mới, tài liệu mới hoặc đã đổi, cảnh báo nếu Apple đã có bản mới hơn máy, các nguồn bị lỗi (trường `errors` trong manifest).
-5. **Commit** (chỉ khi người dùng muốn): `knowledge/ios/manifest.json`, `knowledge/ios/CHANGELOG.md`, `knowledge/ios/device-profile.json`. Không commit `knowledge/ios/raw/` hay `index.sqlite`: nội dung bản quyền Apple, đã có trong `.gitignore`.
+5. **Commit** (chỉ khi người dùng muốn): `knowledge/ios/manifest.json`, `knowledge/ios/CHANGELOG.md`, `knowledge/ios/device-profile.json`. Không commit `knowledge/ios/device-apps.json` (app trên iPhone, riêng tư vì repo công khai), `knowledge/ios/raw/` hay `index.sqlite`: nội dung bản quyền Apple, đã có trong `.gitignore`.
