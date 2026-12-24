@@ -31,7 +31,7 @@ UDID và model iPhone nằm ở `config/device.env`; dùng iPhone khác thì s�
 | Mục | Giá trị |
 |---|---|
 | Mac | MacBook Air M1, macOS 27.3 (build `26C5047e`), Xcode 27.2 (`27B52`), devicectl 651.32, Node 26.13.1 |
-| iPhone | iPhone 17 (iPhone18,3), iOS 27.3 (build `24C5037i`), UDID `00008150-0019256E1AE1401C` |
+| iPhone | iPhone 17 (iPhone18,3), iOS 27.3.1 (build `24C101`), UDID `00008150-0019256E1AE1401C` |
 | Developer Mode | Bật |
 | Kết nối | **Wi-Fi** (iPhone và Mac cùng mạng) hoặc cáp USB — cả hai đều chạy. iPhone đã bật `EnableWifiConnections`. |
 | Tunnel | iOS 17+ cần tunnel. Dùng **tunnel CoreDevice của macOS** (tự dựng, không cần sudo, chạy cả Wi-Fi lẫn cáp). go-ios **không thấy iPhone qua Wi-Fi** (`ios list` rỗng khi tháo cáp) nên không dùng go-ios nữa. |

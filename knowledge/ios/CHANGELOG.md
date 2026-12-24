@@ -9,3 +9,9 @@
 - iPhone: iOS 27.3 build 24C69 (đọc qua devicectl). Apple (gdmf): bản công khai mới nhất 27.3 (24C6069, 2026-12-14)
 - Chưa có danh sách app: iPhone đang khoá lúc chạy. Mở khoá rồi chạy `update --skip-guide` để bổ sung.
 
+
+## 2026-12-24T07:16 — iOS 27.3.1 (trước: 27.3)
+- 997 tài liệu, 2994 đoạn: {'guide': 985, 'local': 3, 'release-notes': 3, 'security': 5, 'updates': 1}
+- User Guide: mới 0, đổi 0, giữ nguyên 985, dùng cache 0, gỡ 0
+  - [new] security: About the security content of iOS 27.3.1 and iPadOS 27.3.1
+  - [changed] updates: About iOS 27 Updates

@@ -24,6 +24,8 @@ CASES = [
     ("canOpenURL deprecated", RN27, 3, None),
     ("CVE-2026-113919", "en-us/150141", 1, None),
     ("Always-On Processor privileged network position", "en-us/150141", 3, None),
+    ("CVE-2026-114015", "en-us/150281", 1, None),
+    ("MobileBackup SQLite database arbitrary code execution", "en-us/150281", 3, "security"),
     ("Vertical Tabs Adaptive Dark Mode Safari", "en-us/149076", 3, None),
     ("Health Age Longevity tab", "en-us/149076", 3, None),
     ("Stocks widget Home Screen", "iphd2f15d06e", 3, "guide"),

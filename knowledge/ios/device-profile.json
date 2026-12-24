@@ -1,7 +1,7 @@
 {
   "name": "Do Quan",
-  "osVersion": "27.3",
-  "osBuild": "24C69",
+  "osVersion": "27.3.1",
+  "osBuild": "24C101",
   "productType": "iPhone18,3",
   "marketingName": "iPhone 17",
   "deviceType": "iPhone",
@@ -25,12 +25,13 @@
     "Install Application",
     "Modify Credentials for Default Users for a Device",
     "Modify Tags",
+    "Observe Darwin Notifications",
     "Post Darwin Notification",
     "Provisioning Profile Management",
     "Service Hub Profile",
     "Service XPC Peer Connection",
-    "Unpair Device",
+    "Unpair Host Pairing",
     "View Device Screen"
   ],
-  "captured_at": "2026-12-15T11:25:02+07:00"
+  "captured_at": "2026-12-24T07:16:36+07:00"
 }
